@@ -4,6 +4,11 @@ All notable changes to this project are listed here. The format follows [Keep a 
 
 ## [Unreleased]
 
+### Added
+
+- `gguf-radar-gate` (`python -m gguf_radar.gate`) and `gguf_radar.gate.gate_file` let a project allow a GGUF file only when the scan says CLEAN. It accepts single files only, refuses folders, missing files and Hugging Face addresses, checks an optional expected SHA-256, and refuses a file that changes during the scan.
+- `gguf-radar-ui` (`python -m gguf_radar.ui`), a small tkinter window to pick a folder, a model file and an optional mmproj file, scan them and read the verdict.
+
 ## [0.1.9] - 2026-12-04
 
 ### Security

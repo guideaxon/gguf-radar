@@ -38,6 +38,10 @@ dev = ["pytest>=9.0.3", "ruff>=0.6"]
 
 [project.scripts]
 gguf-radar = "gguf_radar.cli:main"
+gguf-radar-gate = "gguf_radar.gate:main"
+
+[project.gui-scripts]
+gguf-radar-ui = "gguf_radar.ui:main"
 
 [project.urls]
 Homepage = "https://github.com/Root0ne/gguf-radar"

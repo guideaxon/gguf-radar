@@ -10,3 +10,6 @@ venv/
 *.gguf
 !tests/fixtures/*.gguf
 report.json
+
+# Scan reports written by scripts/scan_models.ps1
+reports/

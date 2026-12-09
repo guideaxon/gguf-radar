@@ -22,6 +22,21 @@ Pin a version, as in the example, so that a new version cannot change your resul
 
 To check models that you download from Hugging Face, list them in a text file and pass it with `--list`. Store your Hugging Face token as a secret and expose it as `HF_TOKEN` if any of the models are private or gated.
 
+## Letting a program use a model only when it is CLEAN
+
+`gguf-radar scan` reports. It is not a gate, for two reasons: a folder without any GGUF file is reported as CLEAN with exit code 0 (so a failed download passes), and a path that does not exist but looks like `owner/name` is looked up on Hugging Face. For a check before `llama-server` or a similar program starts, use the gate. It takes single files only, and the exit code is `0` only when every file is CLEAN:
+
+```sh
+pip install gguf-radar==0.1.9
+python -m gguf_radar.gate --require-version 0.1.9 model.gguf mmproj.gguf --sha256 <model-sha256> --sha256 <mmproj-sha256> --report gate.json && llama-server -m model.gguf --mmproj mmproj.gguf
+```
+
+The gate refuses a file that is not a regular `.gguf` file, whose SHA-256 differs from the one you give, or that changes while it is scanned. Any scan error counts as a refusal, so a crafted file that crashes the check does not pass. In Python, `gguf_radar.gate.gate_file(path)` returns a decision with `allowed`, `verdict`, `sha256` and `findings`. Scanning does not prove that a file is safe (see [limitations](limitations.md)), and the file can still change after the gate: start the program on the same path right away, or compare the SHA-256 in the report with the file you load.
+
+## Scanning from a window
+
+`gguf-radar-ui` (or `python -m gguf_radar.ui`) opens a small window. Pick a folder, select a model file, choose its mmproj file if it has one, and press Scan. It needs tkinter, which most Python installs include.
+
 ## Using GGUF Radar from Python
 
 The same checks are available as functions:
